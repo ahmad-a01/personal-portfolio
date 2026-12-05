@@ -65,11 +65,11 @@ export const about = {
 
 // "Off the clock" section on the home page.
 export const offTheClock = {
-  beat: { title: 'cl1ck', spoken: 'click', src: '/audio/cl1ck.mp3', duration: '1:45' },
+  beat: { title: 'dont leave', spoken: 'don’t leave', src: '/audio/dont-leave.mp3', duration: '1:36' },
   game: {
-    title: 'Ghost of Tsushima',
-    href: 'https://store.steampowered.com/app/2215430/Ghost_of_Tsushima_DIRECTORS_CUT/',
-    cover: 'images/ghost-of-tsushima.jpg', // file in src/assets
+    title: 'League of Legends',
+    href: 'https://www.leagueoflegends.com/en-us/',
+    cover: 'images/league-of-legends.jpg', // file in src/assets
   },
   daw: { title: 'FL Studio', href: 'https://www.image-line.com/fl-studio/' },
   activities: [
@@ -88,6 +88,12 @@ export const experience = [
 ];
 
 export const certificates = [
+  {
+    title: 'GitHub for Designers: What You Need to Know to Work with AI Master Class',
+    issuer: 'Interaction Design Foundation',
+    image: 'certificates/ixdf-github-for-designers.jpg', // file in src/assets
+    href: 'https://ixdf.org/members/ahmad-abdullahi/certificate/masterclass/mcc_021656cb7b25426e9854bffe4bfebe16',
+  },
   {
     title: 'Human-Computer Interaction: The Foundations of UX Design',
     issuer: 'Interaction Design Foundation',
