@@ -65,7 +65,7 @@ If you ever make a mistake, nothing is lost. Every version is saved, and you can
 4. Make your change.
 5. Click the green **Commit changes…** button.
 6. In the pop-up:
-   - Write a short message, like `Update currently playing game`.
+   - Write a short message, like `Update favorite game`.
    - Choose **"Create a new branch for this commit and start a pull request"**. GitHub suggests a branch name; that's fine.
    - Click **Propose changes**.
 7. On the next page, click **Create pull request**.
@@ -120,7 +120,7 @@ If you break something, the **Actions** run turns red ❌ and the live site **st
 | Navigation links | `src/data/site.ts` → `nav` |
 | Email, resume link, LinkedIn and other links | `src/data/site.ts` → `site` and `socials` |
 | About Me story, Now card and Education card | `src/data/site.ts` → `about` and `site.current` |
-| Currently playing game, favorite beat, FL Studio link, activities | `src/data/site.ts` → `offTheClock` |
+| Favorite game, favorite beat, FL Studio link, activities | `src/data/site.ts` → `offTheClock` |
 | Experiences list | `src/data/site.ts` → `experience` |
 | Certifications | `src/data/site.ts` → `certificates`, with images in `src/assets/certificates/` |
 | Tools I've used | `src/data/tools.ts` |
@@ -384,7 +384,7 @@ Photos are cropped to fill their card. To control which part stays visible, open
 
 Most of this is `offTheClock` in `src/data/site.ts`.
 
-#### Change the game you're currently playing
+#### Change your favorite game
 
 1. Upload the game's cover art to `src/assets/images/` (for example `elden-ring.jpg`). Tall or wide both work; the important part (a face or the logo) should be near the **top third**.
 2. In `src/data/site.ts`, update `game`:
@@ -442,7 +442,7 @@ Adding a fourth activity or a new icon type needs a small code change in `OffThe
 
 These are in `src/components/OffTheClock.astro`. Search for the text:
 - `When I’m not designing`
-- `Currently playing`, `My favorite beat`, `Where I make music`
+- `My favorite game`, `My favorite beat`, `Where I make music`
 - The chips at the top ("Gaming", "Music", "Fitness") are the `label`s in the `tags` list near the top of the file. Change only `label`, not `key`.
 
 ---
