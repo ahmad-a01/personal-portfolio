@@ -1,0 +1,146 @@
+---
+title: "Sortwell"
+short: "Sortwell"
+subtitle: "A calmer way to do money. Designing a phone-first budgeting app with AI as my build partner, from research to a live v1 in eleven days."
+role: "Product Designer"
+industry: "Personal Finance"
+tools: "Claude, Claude Code, GitHub"
+year: "2026"
+order: 0
+liveUrl: "https://ahmad-a01.github.io/budgeting-app/"
+hero: ./hero.png
+heroAlt: "Three Sortwell screens in phone frames: the welcome screen, what's left this month, and a closed month"
+---
+
+import Feedback from '../../../components/Feedback.astro';
+
+## The Challenge
+
+I wanted a simple way to budget my own month: rent, electricity, internet, my credit card, subscriptions, savings, investing, and whatever is left for me. Every app I tried asked for too much. Connect your bank, categorize every transaction, learn a method, pay a subscription. I'd start strong and quietly stop.
+
+That turned out to be common. Research on why people quit budgeting apps kept pointing to the same things: upkeep feels like a chore, a pile of uncategorized transactions builds up, seeing overspending feels like judgement, and the method takes weeks to learn. So the brief I set for myself was less about features and more about a feeling: **feel in control of your money, without the weight of it.**
+
+Sortwell is the result. You tell it one number, what you take home this month, and it gives you a dollar target for needs, savings and wants. During the month it shows what's left in each. At the end, you close the month and see how close you got. No account, no bank login, and everything stays on your phone.
+
+## How I approached it
+
+I designed Sortwell while building it with Claude, Anthropic's AI, as my research partner, mockup drafter and engineer. I stayed in the designer's seat: setting the intent, making every product decision, and pushing back when something felt heavier than it should. The process was a loop of research, mockup, build, use it, and adjust. Here are the decisions that shaped it.
+
+### 1 - Started with research and a plan, not screens
+
+Before any wireframe, I had Claude research why people abandon budgeting apps and turn it into a written product plan. Each problem got a design answer. No bank sync, because broken connections waste the time meant for budgeting. No account and no server, because handing over financial data stops people from starting. Free, because paid apps price people out and free ones shut down. That plan became the single source of truth for everything after it.
+
+![A research board titled Eight problems, eight fixes, pairing each reason people quit budgeting apps with how Sortwell answers it](./problems.png)
+
+### 2 - A moodboard with a feeling: warm paper, precise ink
+
+I used Stripe as a reference for structure and calm, but I didn't want another cold fintech app. The moodboard paired that clarity with the feel of card stock, a fountain pen and a rubber stamp. Three bucket colours, clay for needs, moss for savings and marigold for wants, differ in lightness as well as hue so they stay distinct for colour-blind eyes. There's no red for "bad." Being over is said in plain words.
+
+![Moodboard: the colour palette, Fraunces and DM Sans type, the split bar signature, a close-month stamp, and tactile buttons](./moodboard.png)
+
+### 3 - Mapped the journey, then shipped an MVP fast
+
+The first version, called Tally, was a once-a-month check-in: set up once, then type your totals at the end of each month and close it. I reviewed the journey and wireframes, then we built it in eight small checkpoint pull requests and put it live on GitHub Pages the next day. Getting something real on my phone quickly mattered more than getting it perfect.
+
+![User journey for the first version: a one-time setup loop and a monthly check-in loop](./journey.png)
+
+![The first Tally wireframes in phone frames: welcome, check-in, review, close and dashboard](./v1-wireframes.png)
+
+### 4 - Using it showed the loop was backwards
+
+Once I used Tally for a real month, I realized it only looked back. It told me where my money went after the fact, but nothing helped me during the month. I rewrote the core idea in one sentence: at the start of the month you enter your income and pick a split, the app gives you a dollar target per bucket to follow, and at the end you check how you did and close the month. We reworked the data and screens around that loop in six more checkpoints.
+
+![The core loop in three phones: start of month sets targets, during the month shows what's left, end of month closes it](./loop.png)
+
+## Interaction design
+
+My one rule for every screen was to keep it simple and human so nobody feels overwhelmed. One question per screen, plain words, few choices, and cut anything optional before adding something new.
+
+### Onboarding asks for one number
+
+Setup is three short steps: take-home pay, a split, and monthly bills. The split screen explains the whole method in one line ("out of every dollar you bring home, 60¢ covers what you need..."), with three presets and a draggable split bar. If you're not sure, **Help me choose** adds up what your needs cost and suggests a split with a small cushion. A three-slide intro before setup says the important things once: targets come from one number, logging is optional, and your data stays on your phone.
+
+![Onboarding in phone frames: welcome and the three how-it-works slides](./onboarding.png)
+
+![Setup in phone frames: income, split, Help me choose, and monthly bills](./setup.png)
+
+### What's left, live
+
+Home answers one question: what's left in each bucket this month. Bills are set aside up front, so Needs shows what's actually free to spend. Wants shows a daily pace ("about $17 a day") so the number means something today. Logging a spend is an amount and a label, and Sortwell recommends a bucket based on what you've logged before. Logging is optional by design. If you don't log at all, a rough check-in (under, about right, or over for each bucket) closes the month instead.
+
+![Logging in phone frames: the home screen, the log a spend sheet with a recommended bucket, and the inside of the Wants bucket](./live.png)
+
+### Closing a month is a small ritual, not a chore
+
+Closing happens on one screen. Sortwell adds up your logs, asks you to confirm any bill that was an estimate, shows which targets you hit, and asks where leftover money should go. Then a quiet confetti moment, your savings compared with last month, an optional one-line reflection ("What felt good this month?"), and a reminder to save a copy, since everything lives on your phone. History turns those months into a trend line with your reflections beside them.
+
+![Closing a month in phone frames: the close screen, the closed screen, and the history of past months](./close.png)
+
+## Identity and design system
+
+Tally was a placeholder. I wanted a name that said what the app does with your money, and landed on **Sortwell**, with the headline **"Start with one number."** We explored five logo directions: the split bar, three jars, a three-part S, a coin that splits, and a wordmark with a ring for the "o."
+
+![Five logo directions for Sortwell, with the combined direction picked](./logos.png)
+
+I combined two of them. The ring "o" is the split bar bent into a circle, with the same colours in the same order, so the logo literally is the budget. The ring alone becomes the app icon, and the bar lives on in the product as a divider, a meter and the setup slider. On the welcome screen, the split bar fills needs, then savings, then wants, while the ring turns slowly in the background. The motion is slow and reserved on purpose: calm, not flashy.
+
+![The combined direction: the ring wordmark, the app icon and the welcome and opening screens](./combined.png)
+
+The design system is small on purpose: tokens for paper, card, ink and the three buckets, Fraunces for money and headlines, DM Sans for everything you read and tap, and a handful of components that repeat everywhere.
+
+![Design system: colour tokens, type, the ring wordmark and split bar, and core components](./design-system.png)
+
+## Iterating: more ideas, then fewer
+
+After the rebrand, I went back to research on why budgeting apps don't work: lifestyle change is hard, tracking every purchase is tiring, and guilt makes people avoid the app. We turned that into ideas and mocked them up: protected joys, a daily pace, a rough check-in, celebrating any saving, a one-line reflection, and a six-slide intro to explain it all.
+
+Then I asked for an honest check: was all of this making Sortwell simpler or heavier? Six slides of explanation is a cost, not a feature. So we folded each idea into the place it already belonged, cut the intro to three slides, and dropped protected joys entirely. People already decide what matters inside Wants, and one more thing to manage was the opposite of the goal.
+
+![Explored versus shipped: the ideas after research, which were kept, folded in or cut, and the leaner version that shipped](./lean.png)
+
+## What friends and family said
+
+Once v1 was live, I sent it to friends and family and asked them to use it for real. Their feedback is already shaping the app.
+
+<Feedback
+  items={[
+    {
+      quote: "it looks really cool and i like the simplicity of it and how it's straight to the point, actually amazing!",
+      from: "Family member",
+    },
+    {
+      quote: "This is really nice Masha Allah. Easy to use and understand. Has features i havent seen on other budgeting apps. I can definitely see myself using this",
+      from: "Family member",
+    },
+    {
+      quote: "A friend pointed out that his streaming subscription isn't really a need.",
+      from: "Friend, paraphrased",
+      note: "Subscriptions moved from Needs to Wants.",
+      paraphrase: true,
+    },
+  ]}
+/>
+
+That last comment changed a core rule. Sortwell first counted subscriptions as needs, like bills. Now subscriptions count as wants, and a subscription you truly need, like a medical plan, is added as a bill so it stays in Needs. The setup screen says this in one sentence so nobody has to guess.
+
+![Before and after: subscriptions listed under Needs in the first version, and the bills screen that now puts subscriptions in Wants](./subscriptions.png)
+
+## Working with AI as a designer
+
+The biggest thing I learned is that AI doesn't replace design judgement. It moves where the judgement goes. Claude could research, draft five logo directions or build a screen in minutes, so my job shifted from making every pixel to choosing, cutting and saying why.
+
+**I kept the work in small checkpoints.** Every change was its own pull request, so I could see exactly what changed, try it on my phone, and undo it if needed. Thirty-five checkpoints in eleven days, and never one big risky merge.
+
+**Mockups came before code.** For anything new, like live buckets or the rebrand, Claude drafted phone mockups on a shared canvas first. I reacted to something concrete, made the calls, and only then did it get built.
+
+**I asked for honest critique, not just output.** The leaner version only happened because I asked whether the new ideas were adding weight. AI will happily keep adding. Knowing when to stop is still the designer's call.
+
+**I learned the code as we went.** Each checkpoint came with a plain-language guide explaining what was built and why, written for a designer, not an engineer. I can now read the codebase, change a design token, and understand how a screen is put together.
+
+![Timeline of the build: plan, the Tally MVP, the core loop rework, live buckets, and Sortwell, across 35 checkpoint pull requests](./timeline.png)
+
+## The Result
+
+Sortwell is live as a solid version 1: a calm, private, phone-first budgeting app that installs to your home screen and works offline. It starts with one number, shows what's left as the month goes, and ends with a small moment of closure instead of a spreadsheet.
+
+It's an MVP, and it will keep changing. I'm sending it to more friends and family, and their feedback decides what comes next. On the list so far: a dark mode, more than one income, and a nudge when it's time to plan the month.
