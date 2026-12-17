@@ -2,12 +2,13 @@
 /**
  * A grid of feedback cards for a case study.
  * Add a new card by adding one more item to the list in the .mdx file:
- *   { quote: "What they said", from: "Family member", note: "What changed (optional)" }
+ *   { quote: "What they said", note: "What changed (optional)" }
+ * from: "Who said it" is optional and shows as a small label.
  * Set paraphrase: true when it's not word for word, so it shows without quote marks.
  */
 interface Item {
   quote: string;
-  from: string;
+  from?: string;
   note?: string;
   paraphrase?: boolean;
 }
@@ -22,10 +23,12 @@ const { items } = Astro.props;
   {items.map((item) => (
     <figure class:list={[{ paraphrase: item.paraphrase }]}>
       <blockquote>{item.paraphrase ? item.quote : `“${item.quote}”`}</blockquote>
-      <figcaption>
-        <span class="from">{item.from}</span>
-        {item.note && <span class="note">{item.note}</span>}
-      </figcaption>
+      {(item.from || item.note) && (
+        <figcaption>
+          {item.from && <span class="from">{item.from}</span>}
+          {item.note && <span class="note">{item.note}</span>}
+        </figcaption>
+      )}
     </figure>
   ))}
 </div>
