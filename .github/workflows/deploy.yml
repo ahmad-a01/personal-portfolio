@@ -17,8 +17,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_PRIVATE_CONTENT: ${{ secrets.PRIVATE_CONTENT_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+      # Text and images for password-protected case studies. They are encrypted
+      # during the build and never published as they are.
+      - if: env.HAS_PRIVATE_CONTENT == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ahmad-a01/portfolio-private
+          token: ${{ secrets.PRIVATE_CONTENT_TOKEN }}
+          path: private
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,6 +41,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          CASE_STUDY_PASSPHRASE: ${{ secrets.CASE_STUDY_PASSPHRASE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
