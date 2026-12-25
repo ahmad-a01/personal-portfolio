@@ -1,0 +1,25 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+<span class="banner">{text}</span>
+
+<style>
+  .banner {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.55em 1rem;
+    /* Dark in both themes, so it stands out on the light cover image */
+    background: #1c1b19;
+    color: #fbf9f4;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { isLockedReady } from '../lib/locked';
+import { url } from '../lib/url';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const ready = isLockedReady(slug);
+---
+<section class="gate" aria-labelledby="gate-title" data-gate={ready ? url(`/projects/${slug}/locked.json`) : undefined}>
+  <span class="badge"><Icon name="lock" size={22} /></span>
+  {ready ? (
+    <>
+      <h2 id="gate-title">The rest is private</h2>
+      <p>This project is confidential. Enter the password to keep reading.</p>
+      <form>
+        <label for="gate-password">Password</label>
+        <div class="row">
+          <input id="gate-password" type="password" autocomplete="off" required aria-describedby="gate-message" />
+          <button class="btn" type="submit">Unlock</button>
+        </div>
+        <p id="gate-message" class="message" role="status"></p>
+      </form>
+      <noscript><p>Please turn on JavaScript to unlock this section.</p></noscript>
+      <p class="ask">Need the password? <a href={`mailto:${site.email}`}>Email me</a></p>
+    </>
+  ) : (
+    <>
+      <h2 id="gate-title">More coming soon</h2>
+      <p>I’m still working on this project. The full case study will be added here, behind a password.</p>
+    </>
+  )}
+</section>
+
+<style>
+  .gate {
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .gate h2 {
+    margin-block: 0 0.75rem;
+    font-size: var(--step-2);
+  }
+
+  form {
+    max-width: 26rem;
+    margin: 1.75rem auto 0;
+    text-align: left;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .row {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    /* 16px or more, so phones don't zoom in when typing */
+    font: 1rem/1.4 var(--font-body);
+  }
+
+  .btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .gate .message {
+    min-height: 1.6em;
+    margin: 0.6rem 0 0;
+    font-size: var(--step--1);
+    color: var(--ink);
+  }
+
+  .gate .ask {
+    margin: 0.5rem 0 0;
+    font-size: var(--step--1);
+  }
+</style>
+
+<script>
+  import type { LockedPayload } from '../lib/locked';
+
+  const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+  async function decrypt(payload: LockedPayload, password: string): Promise<string> {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(payload.salt), iterations: payload.iterations },
+      base,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt'],
+    );
+    const html = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(payload.iv) }, key, bytes(payload.data));
+    return new TextDecoder().decode(html);
+  }
+
+  const gate = document.querySelector<HTMLElement>('[data-gate]');
+  const form = gate?.querySelector('form');
+  if (gate && form) {
+    const input = form.querySelector('input')!;
+    const button = form.querySelector('button')!;
+    const message = form.querySelector<HTMLElement>('.message')!;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      message.textContent = 'Checking…';
+
+      let payload: LockedPayload;
+      try {
+        const response = await fetch(gate.dataset.gate!, { cache: 'no-cache' });
+        if (!response.ok) throw new Error();
+        payload = await response.json();
+      } catch {
+        message.textContent = 'This section couldn’t load. Check your connection and try again.';
+        button.disabled = false;
+        return;
+      }
+
+      try {
+        const template = document.createElement('template');
+        template.innerHTML = await decrypt(payload, input.value.trim());
+        const first = template.content.querySelector<HTMLElement>('h2');
+        gate.replaceWith(template.content);
+        if (first) {
+          first.tabIndex = -1;
+          first.style.outline = 'none';
+          first.focus({ preventScroll: true });
+          first.scrollIntoView();
+        }
+      } catch {
+        message.textContent = 'That password didn’t work. Please try again.';
+        button.disabled = false;
+        input.select();
+      }
+    });
+  }
+</script>

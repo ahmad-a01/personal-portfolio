@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import CoverBanner from './CoverBanner.astro';
 import Icon from './Icon.astro';
 import { url } from '../lib/url';
 
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const { project, featured = false, index = 0 } = Astro.props;
-const { title, subtitle, hero, heroAlt, year, role, industry } = project.data;
+const { title, subtitle, hero, heroAlt, year, role, industry, banner } = project.data;
 const href = url(`/projects/${project.id}`);
 ---
 <article class:list={['card', { featured }]} data-reveal style={`--delay:${(index % 2) * 0.08}s`}>
@@ -24,6 +25,7 @@ const href = url(`/projects/${project.id}`);
       loading={index === 0 ? 'eager' : 'lazy'}
       style={`view-transition-name: hero-${project.id}`}
     />
+    {banner && <CoverBanner text={banner} />}
     <span class="pill">View case study <Icon name="arrow-up-right" /></span>
   </a>
   <div class="body">
@@ -32,7 +34,7 @@ const href = url(`/projects/${project.id}`);
       <span class="chip">{role}</span>
       <span class="chip hide-sm">{industry}</span>
     </div>
-    <h3><a href={href}>{title}</a></h3>
+    <h3><a href={href}>{title}{banner && <span class="visually-hidden"> ({banner})</span>}</a></h3>
     <p class="muted">{subtitle}</p>
   </div>
 </article>

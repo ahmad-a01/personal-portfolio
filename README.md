@@ -125,6 +125,7 @@ If you break something, the **Actions** run turns red ❌ and the live site **st
 | Certifications | `src/data/site.ts` → `certificates`, with images in `src/assets/certificates/` |
 | Tools I've used | `src/data/tools.ts` |
 | Case studies (project pages and cards) | `src/content/projects/<project-folder>/index.mdx` |
+| Password-protected case study text | `locked.md` in the private `portfolio-private` repository |
 | Home page photos | `src/assets/images/` |
 | Beat audio files | `public/audio/` |
 | Section headings ("My Work", "About Me", "Experiences") | `src/pages/index.astro` |
@@ -254,6 +255,8 @@ heroAlt: "Homepage of the IU LART website"
 | `liveUrl` | Adds a "Visit live site" button (optional; delete the line to hide it) |
 | `hero` | The cover image file in the same folder |
 | `heroAlt` | A short description of the cover image for screen readers |
+| `banner` | Shows a strip with this text over the cover image, such as "Coming Soon" (optional; delete the line to hide it) |
+| `locked` | Add `locked: true` to put part of the case study behind a password. See [Password-protected case studies](#password-protected-case-studies) |
 | `draft` | Add `draft: true` to hide a project without deleting it |
 
 In this block, the text goes inside **double quotes** `"…"`, so a normal apostrophe is fine here. If the text itself contains a double quote, use curly quotes “ ” instead.
@@ -315,6 +318,30 @@ With **2 images** they sit side by side. With **3**, the first one is full width
 7. Merge the pull request.
 
 > The site won't build until `hero.png` (or whatever file `hero:` points to) exists in the folder. Upload the images before merging.
+
+#### Password-protected case studies
+
+A project with `locked: true` shows its settings, cover image and the text in its `index.mdx` to everyone. The rest sits behind a password box.
+
+> **Never put confidential text or images in this repository.** It's public, and old versions stay in its history. They belong in the private repository described here.
+
+**How it works:** the private part lives in a separate private repository called `portfolio-private`. When the site deploys, that part is encrypted with your password and only the encrypted version is published. Until the setup below is done, the page says "More coming soon" instead of asking for a password.
+
+**Set it up (once):**
+
+1. Create a **private** repository named `portfolio-private`.
+2. In it, create `data-ingestion-web-app/locked.md`. The folder name must match the project's folder name here. Write it in the same Markdown as any case study, without a settings block.
+3. Create a token that lets this site read it: your profile picture → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**. Under **Repository access** choose **Only select repositories** → `portfolio-private`. Under **Permissions** add **Contents: Read-only**.
+4. In this repository, open **Settings** → **Secrets and variables** → **Actions** and add two **repository secrets**:
+   - `PRIVATE_CONTENT_TOKEN`: the token from step 3
+   - `CASE_STUDY_PASSPHRASE`: the password visitors will type. Use five or more random words (at least 20 characters), because anyone can download the encrypted version and try to guess it.
+5. Run **Actions** → **Deploy to GitHub Pages** → **Run workflow**.
+
+**Edit the private part:** change `locked.md` in `portfolio-private`, then run the workflow again as in step 5. For images, upload them next to `locked.md` and add `![Description](./my-image.png)`. Galleries and other components don't work in this file.
+
+**Change the password:** update the `CASE_STUDY_PASSPHRASE` secret and run the workflow again. A copy someone saved earlier still opens with the old password.
+
+**When the token expires,** the deploy turns red and the live site stays as it was. Create a new token and update the secret.
 
 #### Reorder, hide or delete a project
 

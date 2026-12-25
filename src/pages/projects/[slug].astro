@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
+import CoverBanner from '../../components/CoverBanner.astro';
+import LockedSection from '../../components/LockedSection.astro';
 import Icon from '../../components/Icon.astro';
 import { url } from '../../lib/url';
 
@@ -55,20 +57,29 @@ const facts = [
     </header>
 
     <div class="hero-img container">
-      <Image
-        src={d.hero}
-        alt={d.heroAlt}
-        widths={[640, 1000, 1400, 2000, 2400]}
-        sizes="(min-width: 1280px) 1200px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        style={`view-transition-name: hero-${project.id}`}
-      />
+      <div class="cover">
+        <Image
+          src={d.hero}
+          alt={d.heroAlt}
+          widths={[640, 1000, 1400, 2000, 2400]}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          style={`view-transition-name: hero-${project.id}`}
+        />
+        {d.banner && <CoverBanner text={d.banner} />}
+      </div>
     </div>
 
     <div class="prose container">
       <Content />
     </div>
+
+    {d.locked && (
+      <div class="prose container">
+        <LockedSection slug={project.id} />
+      </div>
+    )}
   </article>
 
   {next.id !== project.id && (
@@ -141,6 +152,12 @@ const facts = [
 
   .live {
     margin-top: 2.25rem;
+  }
+
+  .cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
   }
 
   .hero-img :global(img) {

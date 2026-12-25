@@ -21,6 +21,10 @@ const projects = defineCollection({
       liveUrl: z.string().url().optional(),
       hero: image(),
       heroAlt: z.string(),
+      // Strip shown over the cover image, for example "Coming Soon"
+      banner: z.string().optional(),
+      // Adds a password box; see src/lib/locked.ts
+      locked: z.boolean().default(false),
       draft: z.boolean().default(false),
     }),
 });
